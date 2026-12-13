@@ -74,7 +74,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .ui { transition: opacity 0.4s ease, transform 0.45s var(--ease), visibility 0.4s; }
 body.immersive .ui { opacity: 0; visibility: hidden; pointer-events: none; }
 body.immersive #topbar { transform: translateY(-16px); }
-body.immersive #dock { transform: translate(-50%, 24px); }
 body.immersive.idle, body.immersive.idle #scene { cursor: none; }
 body.booting .ui { opacity: 0; visibility: hidden; }
 
@@ -91,7 +90,7 @@ body.booting .ui { opacity: 0; visibility: hidden; }
 .lang button[aria-pressed="true"] { background: var(--foam); color: #06213f; }
 
 /* ---------- menu ---------- */
-#dock { position: fixed; left: 50%; bottom: calc(16px + var(--sab)); transform: translateX(-50%); z-index: 22; display: flex; align-items: center; gap: 4px; padding: 7px; border-radius: 30px;
+#dock { position: fixed; left: 50%; bottom: var(--dock-bottom); transform: translateX(-50%); z-index: 22; display: flex; align-items: center; gap: 4px; padding: 7px; border-radius: 30px;
   background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5); box-shadow: 0 18px 50px rgba(1, 8, 20, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
 #dock button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 82px; height: 60px; border-radius: 23px; color: var(--mist); font-size: 0.74rem; font-weight: 550; transition: background 0.2s, color 0.2s, transform 0.15s; }
 #dock button svg { width: 25px; height: 25px; }
@@ -292,11 +291,13 @@ body.immersive #corner { display: block; }
 }
 
 /* Menu escamotable, accessible au bord inférieur et au clavier. */
+:root { --dock-bottom: calc(16px + var(--sab)); }
 #topbar { display: none; }
 #dock { opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, 18px); transition: opacity .25s ease, transform .25s ease, visibility .25s; max-width: calc(100vw - 16px - var(--sal) - var(--sar)); }
-body.menu-visible #dock, body:has(#menuReveal:focus-visible) #dock, #dock:has(:focus-visible) { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
-#menuReveal { position: fixed; z-index: 21; left: 0; right: 0; bottom: 0; width: 100%; height: calc(28px + var(--sab)); padding: 0 0 var(--sab); display: flex; align-items: center; justify-content: center; background: transparent; }
-#menuReveal i { width: 44px; height: 3px; border-radius: 9px; background: rgba(215,239,250,.25); transition: background .2s, opacity .2s; }
+body.menu-visible #dock { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+body:has(#menuReveal:focus-visible) #dock, #dock:has(:focus-visible) { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+#menuReveal { position: fixed; z-index: 21; left: 0; right: 0; bottom: 0; width: 100%; height: calc(var(--dock-height, 76px) + var(--dock-bottom)); padding: 0; background: transparent; }
+#menuReveal i { position: absolute; left: 50%; bottom: calc(12.5px + var(--sab)); transform: translateX(-50%); width: 44px; height: 3px; border-radius: 9px; background: rgba(215,239,250,.25); transition: background .2s, opacity .2s; }
 #menuReveal:hover i, #menuReveal:focus-visible i { background: rgba(215,239,250,.7); }
 body.menu-visible #menuReveal i { opacity: 0; }
 body.immersive #menuReveal { opacity: 1; visibility: visible; pointer-events: auto; }
@@ -344,7 +345,7 @@ body.booting #dock, body.booting #menuReveal { visibility: hidden; opacity: 0; p
   <button type="button" data-nav="fish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 9-6.500 13.500-3.200L21 6.500c-.8 3.700-.8 7.300 0 11l-4.500-2.300C12 18.500 6 17 3 12Z"/><circle cx="8" cy="11" r=".9" fill="currentColor" stroke="none"/><path d="M11.500 8.500c1.200 2.300 1.200 4.700 0 7"/></svg><span data-i18n="navFish">Poissons</span></button>
   <button type="button" data-nav="feed" class="feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 3.500h7l-.8 3.500h-5.400Z"/><path d="M9.300 7h5.400l1.300 6.500a3 3 0 0 1-3 3.500h-2a3 3 0 0 1-3-3.500Z"/><circle cx="9" cy="20.200" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="21" r=".8" fill="currentColor" stroke="none"/><circle cx="15" cy="20.200" r=".8" fill="currentColor" stroke="none"/></svg><span data-i18n="navFeed">Nourrir</span></button>
   <button type="button" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9m4 0h3M4 12h3m4 0h9M4 17h11m4 0h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span data-i18n="navSettings">Paramètres</span></button>
-  <button type="button" data-nav="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.500A1.500 1.500 0 0 1 5.500 4H9m6 0h3.500A1.500 1.500 0 0 1 20 5.500V9m0 6v3.500a1.500 1.500 0 0 1-1.500 1.500H15m-6 0H5.500A1.500 1.500 0 0 1 4 18.500V15"/></svg><span data-i18n="navFullscreen">Plein écran</span></button>
+  <button type="button" data-nav="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.500A1.500 1.500 0 0 1 5.500 4H9m6 0h3.500A1.500 1.500 0 0 1 20 5.500V9m0 6v3.500a1.500 1.500 0 0 1-1.500 1.500H15m-6 0H5.500A1.500 1.500 0 0 1 4 18.500V15"/></svg></button>
   <div class="lang" role="group" aria-label="Langue / Language">
     <button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">US</button>
   </div>
@@ -4625,7 +4626,7 @@ const OD = window.OD = window.OD || {};
 OD.I18N = {
   fr: {
     tagline: 'Aquarium marin', loading: 'Mise en eau de l’aquarium…', loadingFish: 'Arrivée des poissons…', noWebgl: 'Cet appareil ne peut pas afficher la scène 3D (WebGL indisponible).',
-    navAquarium: 'Aquarium', navDecors: 'Décors', navFish: 'Poissons', navFeed: 'Nourrir', navSettings: 'Paramètres', navFullscreen: 'Plein écran', close: 'Fermer', back: 'Retour',
+    navAquarium: 'Aquarium', navDecors: 'Décors', navFish: 'Poissons', navFeed: 'Nourrir', navSettings: 'Paramètres', navFullscreen: 'Plein écran', navExitFullscreen: 'Quitter plein écran', close: 'Fermer', back: 'Retour',
     aqTitle: 'Mon aquarium', aqCount: n => n === 0 ? 'Aucun habitant' : (n === 1 ? '1 habitant' : n + ' habitants'), aqDecor: 'Décor', aqEmpty: 'L’aquarium est vide. Choisissez vos premiers habitants dans la bibliothèque.',
     aqAdd: 'Ajouter des poissons', aqClear: 'Tout retirer', aqClearConfirm: 'Confirmer le retrait', aqChange: 'Changer', less: 'Un de moins', more: 'Un de plus', remove: 'Retirer', removeAll: 'Retirer cette espèce',
     decorsTitle: 'Décors', decorActive: 'Décor actuel',
@@ -4680,7 +4681,7 @@ OD.I18N = {
   },
   en: {
     tagline: 'Marine aquarium', loading: 'Filling the aquarium…', loadingFish: 'Bringing in the fish…', noWebgl: 'This device cannot display the 3D scene (WebGL is unavailable).',
-    navAquarium: 'Aquarium', navDecors: 'Scenes', navFish: 'Fish', navFeed: 'Feed', navSettings: 'Settings', navFullscreen: 'Full screen', close: 'Close', back: 'Back',
+    navAquarium: 'Aquarium', navDecors: 'Scenes', navFish: 'Fish', navFeed: 'Feed', navSettings: 'Settings', navFullscreen: 'Full screen', navExitFullscreen: 'Exit full screen', close: 'Close', back: 'Back',
     aqTitle: 'My aquarium', aqCount: n => n === 0 ? 'No inhabitants' : (n === 1 ? '1 inhabitant' : n + ' inhabitants'), aqDecor: 'Scene', aqEmpty: 'The aquarium is empty. Pick your first inhabitants from the library.',
     aqAdd: 'Add fish', aqClear: 'Remove all', aqClearConfirm: 'Confirm removal', aqChange: 'Change', less: 'One fewer', more: 'One more', remove: 'Remove', removeAll: 'Remove this species',
     decorsTitle: 'Scenes', decorActive: 'Current scene',
@@ -9540,6 +9541,17 @@ function applyStatic() {
   $('#menuReveal').setAttribute('aria-label', S.lang === 'fr' ? 'Afficher le menu' : 'Show menu');
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === S.lang));
   $('#corner').setAttribute('aria-label', T.cornerLabel);
+  updateFullscreenButton();
+}
+
+function updateFullscreenButton() {
+  const b = $('[data-nav="fullscreen"]');
+  const label = immersive ? L().navExitFullscreen : L().navFullscreen;
+  b.querySelector('path').setAttribute('d', immersive
+    ? 'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5'
+    : 'M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9m6 0h3.5A1.5 1.5 0 0 1 20 5.5V9m0 6v3.5a1.5 1.5 0 0 1-1.5 1.5H15m-6 0H5.5A1.5 1.5 0 0 1 4 18.5V15');
+  b.setAttribute('aria-label', label);
+  b.setAttribute('aria-pressed', String(immersive));
 }
 
 /* ---------- plein écran : toute l'interface disparaît ; coin supérieur droit ou Échap pour revenir ---------- */
@@ -9548,13 +9560,13 @@ function wakeOff() { if (wake) { wake.release().catch(() => {}); wake = null; } 
 let idleT = 0;
 function idle() { document.body.classList.remove('idle'); clearTimeout(idleT); if (immersive) idleT = setTimeout(() => document.body.classList.add('idle'), 2500); }
 function enterImmersive() {
-  if (immersive) return; immersive = true; close(); document.body.classList.add('immersive');
+  if (immersive) return; immersive = true; close(); document.body.classList.add('immersive'); updateFullscreenButton();
   const d = document.documentElement, req = d.requestFullscreen || d.webkitRequestFullscreen; nativeFs = false;
   if (req && !(navigator.standalone)) { try { const p = req.call(d); nativeFs = true; if (p && p.catch) p.catch(() => { nativeFs = false; }); } catch (e) { nativeFs = false; } }
   hint(window.matchMedia('(pointer: fine)').matches ? L().hintCornerKey : L().hintCorner, 4200); wakeOn(); idle();
 }
 function exitImmersive() {
-  if (!immersive) return; immersive = false; document.body.classList.remove('immersive', 'idle'); clearTimeout(idleT); $('#hint').classList.remove('on'); wakeOff();
+  if (!immersive) return; immersive = false; document.body.classList.remove('immersive', 'idle'); updateFullscreenButton(); clearTimeout(idleT); $('#hint').classList.remove('on'); wakeOff();
   const fe = document.fullscreenElement || document.webkitFullscreenElement, ex = document.exitFullscreen || document.webkitExitFullscreen;
   if (fe && ex) { try { const p = ex.call(document); if (p && p.catch) p.catch(() => {}); } catch (e) { /* déjà sorti */ } }
   nativeFs = false;
@@ -9563,6 +9575,12 @@ function exitImmersive() {
 /* ---------- liaisons ---------- */
 function bind() {
   const dock = $('#dock'), reveal = $('#menuReveal'); let menuTimer;
+  const syncRevealHeight = () => {
+    if (dock.offsetHeight) reveal.style.setProperty('--dock-height', dock.offsetHeight + 'px');
+  };
+  syncRevealHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(syncRevealHeight).observe(dock);
+  else window.addEventListener('resize', syncRevealHeight);
   function showMenu() {
     clearTimeout(menuTimer); menuTimer = null; document.body.classList.add('menu-visible');
   }
@@ -9573,7 +9591,7 @@ function bind() {
   }
   window.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    if (e.clientY >= innerHeight - 28 || dock.contains(e.target) || reveal.contains(e.target)) showMenu();
+    if (dock.contains(e.target) || reveal.contains(e.target)) showMenu();
     else hideMenu();
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => hideMenu());
